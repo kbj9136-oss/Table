@@ -1,0 +1,765 @@
+
+<style>
+:root{
+  --fs-xs:clamp(10px,1vw,11px);
+  --fs-sm:clamp(11px,1.1vw,12px);
+  --fs-md:clamp(12px,1.2vw,13px);
+  --fs-lg:clamp(13px,1.4vw,15px);
+  --fs-xl:clamp(15px,1.6vw,18px);
+  --sidebar:#1e2533;
+  --sidebar-hover:#2a3347;
+  --sidebar-active:#2f3d5c;
+  --sidebar-border:#2e3a50;
+  --card:#ffffff;
+  --card-border:#e2e6ed;
+  --card-head:#f4f6f9;
+  --text-main:#1a1d23;
+  --text-sub:#6b7280;
+  --text-muted:#9ca3af;
+  --green:#1D9E75;
+  --green-lt:#e8f7f2;
+  --blue:#378ADD;
+  --blue-lt:#e8f3fd;
+  --red:#d94f4f;
+  --red-lt:#fdf0f0;
+  --amber:#d97706;
+  --amber-lt:#fef3e2;
+  --purple:#6d5bd0;
+  --purple-lt:#f0eeff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,'system-ui');font-size:var(--fs-md);color:var(--text-main);background:#f0f2f7;min-height:600px}
+.shell{display:flex;height:100%;min-height:600px}
+.sidebar{width:180px;flex-shrink:0;background:var(--sidebar);display:flex;flex-direction:column;border-radius:10px 0 0 10px;overflow:hidden}
+.sidebar-logo{padding:14px 14px 10px;border-bottom:1px solid var(--sidebar-border)}
+.sidebar-logo-text{font-size:var(--fs-md);font-weight:600;color:#fff;line-height:1.3}
+.sidebar-logo-sub{font-size:var(--fs-xs);color:#7a8ba8;margin-top:2px}
+.sidebar-nav{padding:8px 6px;flex:1}
+.snav-group{margin-bottom:14px}
+.snav-label{font-size:var(--fs-xs);color:#5a6e8a;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:0 8px;margin-bottom:4px}
+.snav-item{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:var(--fs-sm);color:#a8b8d0;transition:all .15s;margin-bottom:2px}
+.snav-item:hover{background:var(--sidebar-hover);color:#d0daea}
+.snav-item.active{background:var(--sidebar-active);color:#fff;font-weight:500}
+.snav-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-green{background:#1D9E75}.dot-blue{background:#378ADD}.dot-amber{background:#d97706}.dot-purple{background:#6d5bd0}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-width:0}
+.page{display:none;padding:12px;gap:10px;flex-direction:column}
+.page.active{display:flex}
+.card{background:var(--card);border:1px solid var(--card-border);border-radius:10px;overflow:hidden}
+.card-head{background:var(--card-head);border-bottom:1px solid var(--card-border);padding:9px 14px;display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:var(--fs-sm);font-weight:600;color:var(--text-main);text-transform:uppercase;letter-spacing:.4px}
+.card-body{padding:12px 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* staff table */
+.stbl{width:100%;border-collapse:collapse;font-size:var(--fs-sm);table-layout:fixed}
+.stbl colgroup col:nth-child(1){width:90px}
+.stbl colgroup col:nth-child(2){width:100px}
+.stbl colgroup col:nth-child(3){width:44px}
+.stbl colgroup col:nth-child(4){width:44px}
+.stbl colgroup col:nth-child(5){width:44px}
+.stbl colgroup col:nth-child(6){width:60px}
+.stbl colgroup col:nth-child(7){width:92px}
+.stbl colgroup col:nth-child(8){width:50px}
+.stbl thead tr{background:#f8f9fc}
+.stbl th{padding:7px 8px;text-align:center;font-size:var(--fs-xs);font-weight:600;color:var(--text-sub);border-bottom:1.5px solid var(--card-border);white-space:nowrap}
+.stbl th:first-child{text-align:left}
+.stbl td{padding:6px 8px;border-bottom:1px solid #f0f2f7;text-align:center;vertical-align:middle}
+.stbl td:first-child{text-align:left}
+.stbl tr:last-child td{border-bottom:none}
+.stbl tr:hover td{background:#f8fafc}
+.stbl input[type=text]{padding:3px 6px;border:1px solid var(--card-border);border-radius:5px;font-size:var(--fs-sm);width:100%;background:#fff;color:var(--text-main)}
+.stbl input[type=text]:focus{outline:none;border-color:var(--green)}
+.stbl select{padding:3px 4px;border:1px solid var(--card-border);border-radius:5px;font-size:var(--fs-xs);background:#fff;color:var(--text-main);width:100%}
+.stbl input[type=checkbox]{width:14px;height:14px;accent-color:var(--green);cursor:pointer}
+.stbl input[type=time]{padding:3px 5px;border:1px solid var(--card-border);border-radius:5px;font-size:var(--fs-xs);background:#fff;color:var(--text-main);width:88px}
+.stbl input[type=time]:disabled{opacity:.3;cursor:not-allowed}
+.badge{display:inline-block;font-size:var(--fs-xs);padding:2px 7px;border-radius:4px;font-weight:500}
+.bg-reg{background:#ede9fe;color:#5b21b6}.bg-con{background:#fef3c7;color:#92400e}.bg-int{background:#fce7f3;color:#9d174d}
+.bg-green{background:var(--green-lt);color:#065f46}.bg-red{background:var(--red-lt);color:#991b1b}
+.bg-amber{background:var(--amber-lt);color:#92400e}.bg-blue{background:var(--blue-lt);color:#1e40af}
+.bg-ship{background:#dbeafe;color:#1e3a8a}.bg-plant{background:#dcfce7;color:#14532d}.bg-trap{background:#fef9c3;color:#713f12}
+.btn{padding:5px 12px;border-radius:7px;border:1px solid var(--card-border);background:#fff;color:var(--text-main);cursor:pointer;font-size:var(--fs-sm);font-weight:500;transition:all .15s;white-space:nowrap}
+.btn:hover{background:#f4f6f9}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.btn-green:hover{background:#158f68}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-blue:hover{background:#2271c2}
+.btn-red{background:var(--red-lt);color:var(--red);border-color:#f9c0c0}.btn-red:hover{background:#fde2e2}
+.btn-amber{background:var(--amber-lt);color:var(--amber);border-color:#fcd09a}.btn-amber:hover{background:#fde8c0}
+.btn-sm{font-size:var(--fs-xs);padding:4px 10px}
+.btn-xs{font-size:var(--fs-xs);padding:3px 8px}
+.frow{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.flbl{font-size:var(--fs-xs);color:var(--text-sub);min-width:52px;padding-top:7px;flex-shrink:0;font-weight:500}
+.fi{padding:5px 8px;border:1px solid var(--card-border);border-radius:7px;font-size:var(--fs-sm);background:#fff;color:var(--text-main);width:100%}
+.fi:focus{outline:none;border-color:var(--green)}
+select.fi{padding:5px 7px}
+.opt-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.opt-lbl{font-size:var(--fs-xs);font-weight:500;color:var(--text-sub);min-width:58px}
+.chk-lbl{display:flex;align-items:center;gap:5px;font-size:var(--fs-sm);cursor:pointer;color:var(--text-main)}
+.chk-lbl input[type=checkbox]{width:13px;height:13px;accent-color:var(--green)}
+.divider{height:1px;background:var(--card-border);margin:10px 0}
+.abs-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid var(--card-border);border-radius:7px;margin-bottom:5px;background:#f8fafc}
+.abs-name{font-size:var(--fs-sm);font-weight:500}
+.abs-date{font-size:var(--fs-xs);color:var(--text-sub)}
+.pbar-wrap{height:5px;background:#e8eaf0;border-radius:3px;overflow:hidden;margin:7px 0}
+.pbar-fill{height:100%;background:var(--green);border-radius:3px;transition:width .3s}
+.log-box{font-size:var(--fs-xs);color:var(--text-sub);max-height:90px;overflow-y:auto;padding:7px 10px;background:#f8fafc;border-radius:7px;line-height:1.7;border:1px solid var(--card-border)}
+.ftbl{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ftbl thead tr{background:#f8f9fc}
+.ftbl th{padding:7px 10px;text-align:left;font-size:var(--fs-xs);font-weight:600;color:var(--text-sub);border-bottom:1.5px solid var(--card-border)}
+.ftbl td{padding:6px 10px;border-bottom:1px solid #f0f2f7}
+.ftbl tr:last-child td{border-bottom:none}
+.ftbl tr:hover td{background:#f8fafc}
+.bar-wrap{display:flex;align-items:center;gap:6px}
+.mini-bar{height:6px;border-radius:4px;background:var(--green);min-width:3px}
+
+/* ── Calendar: 달력 축소, 우측 확대 ── */
+.cal-layout{display:grid;grid-template-columns:1fr 420px;gap:12px;align-items:start}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-hd{text-align:center;font-size:var(--fs-xs);font-weight:600;color:var(--text-sub);padding:5px 2px;background:#f8f9fc;border-radius:4px}
+.cal-hd.sun{color:#dc2626}.cal-hd.sat{color:#2563eb}
+.cal-day{min-height:62px;border:1px solid #e8eaf0;border-radius:5px;padding:3px 4px;cursor:pointer;transition:all .12s;overflow:hidden;background:#fff}
+.cal-day:hover{background:#f4f8ff;border-color:#c0cfe8}
+.cal-day.today{border-color:var(--green);border-width:2px}
+.cal-day.weekend{background:#f8f9ff}
+.cal-day.holiday{background:#fff5f5}
+.cal-day.other{opacity:.25;pointer-events:none;background:#f0f2f7}
+.cal-day.sel{border:2px solid var(--blue);background:#edf4ff}
+.dn{font-size:var(--fs-xs);font-weight:600;margin-bottom:2px}
+.dn.sun-c,.dn.hol-c{color:#dc2626}.dn.sat-c{color:#2563eb}
+/* 이름 전체 표시: 줄바꿈 허용, 잘림 없애기 */
+.ev{font-size:clamp(8px,.75vw,10px);padding:2px 3px;border-radius:3px;margin-bottom:1px;white-space:normal;overflow:hidden;word-break:keep-all;line-height:1.4;font-weight:500}
+.ev-ship{background:#dbeafe;color:#1e3a8a}.ev-plant{background:#dcfce7;color:#14532d}.ev-trap{background:#fef9c3;color:#713f12}.ev-abs{background:#fce7f3;color:#9d174d}
+.hol-nm{font-size:clamp(7px,.65vw,9px);color:#dc2626;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-cards{display:flex;gap:7px;margin-bottom:9px}
+.sum-c{flex:1;background:#fff;border:1px solid var(--card-border);border-radius:8px;padding:8px 10px;text-align:center}
+.sum-c-n{font-size:var(--fs-xl);font-weight:600;color:var(--text-main)}
+.sum-c-l{font-size:var(--fs-xs);color:var(--text-sub);margin-top:2px}
+
+/* staff checks */
+.sc-wrap{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.sc-item{display:flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--card-border);border-radius:20px;cursor:pointer;font-size:var(--fs-sm);transition:all .1s;background:#fff}
+.sc-item:hover{border-color:#93c5fd;background:#f0f9ff}
+.sc-item.ck{background:var(--green-lt);border-color:#6ee7c0;color:#065f46}
+.sc-item.abp{opacity:.4}
+.sc-item input{width:12px;height:12px;accent-color:var(--green)}
+.vb{border-radius:7px;padding:7px 11px;font-size:var(--fs-sm);margin-top:5px;line-height:1.6}
+.v-ok{background:#f0fdf4;color:#166534;border:1px solid #86efac}
+.v-ng{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5}
+.v-wn{background:#fffbeb;color:#92400e;border:1px solid #fcd34d}
+.fee-text{font-size:var(--fs-md);font-weight:600;color:var(--green);margin-top:5px}
+
+/* assign list — 한 줄 레이아웃 */
+.ali{border:1px solid var(--card-border);border-radius:8px;margin-bottom:5px;background:#fff;overflow:hidden}
+.ali-main{display:flex;align-items:center;gap:8px;padding:8px 10px;min-width:0}
+.ali-tag{flex-shrink:0}
+.ali-info{flex:1;min-width:0;overflow:hidden}
+.ali-title{font-size:var(--fs-sm);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ali-sub{font-size:var(--fs-xs);color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ali-btns{display:flex;gap:3px;flex-shrink:0}
+.ali-warn{background:#fffbeb;border-color:#fcd34d}
+.edit-panel{display:none;padding:9px 12px;border-top:1px solid #f0f2f7;background:#f8fafc}
+.edit-panel.open{display:block}
+.ep-checks{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}
+.ep-sc{display:flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--card-border);border-radius:20px;cursor:pointer;font-size:var(--fs-sm);background:#fff;transition:all .1s}
+.ep-sc:hover{border-color:#93c5fd}
+.ep-sc.ck{background:var(--green-lt);border-color:#6ee7c0;color:#065f46}
+.ep-sc input{width:12px;height:12px;accent-color:var(--green)}
+</style>
+
+<h2 class="sr-only">출장 배정 시스템 v5</h2>
+<div class="shell">
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-text">출장 배정</div>
+    <div class="sidebar-logo-sub">시스템 v5</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="snav-group">
+      <div class="snav-label">설정</div>
+      <div class="snav-item active" id="sn1" onclick="gp(1)"><span class="snav-dot dot-green"></span>인원 관리</div>
+      <div class="snav-item" id="sn2" onclick="gp(2)"><span class="snav-dot dot-amber"></span>부재 등록</div>
+    </div>
+    <div class="snav-group">
+      <div class="snav-label">배정</div>
+      <div class="snav-item" id="sn3" onclick="gp(3)"><span class="snav-dot dot-blue"></span>자동 배정</div>
+      <div class="snav-item" id="sn4" onclick="gp(4)"><span class="snav-dot dot-purple"></span>달력 · 수동배정</div>
+    </div>
+    <div class="snav-group">
+      <div class="snav-label">현황</div>
+      <div class="snav-item" id="sn5" onclick="gp(5)"><span class="snav-dot dot-green"></span>출장비 현황</div>
+    </div>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- P1 인원관리 -->
+<div class="page active" id="p1">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">인원 관리</span>
+      <button class="btn btn-green btn-sm" onclick="addStaff()">+ 인원 추가</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="stbl" id="stbl">
+        <colgroup><col><col><col><col><col><col><col><col></colgroup>
+        <thead><tr>
+          <th style="text-align:left;padding-left:14px">이름</th>
+          <th>구분</th><th>운전</th><th>서명</th><th>소장</th><th>단축근로</th><th>퇴근시간</th><th></th>
+        </tr></thead>
+        <tbody id="stbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- P2 부재등록 -->
+<div class="page" id="p2">
+  <div class="grid2" style="align-items:start">
+    <div class="card">
+      <div class="card-head"><span class="card-title">부재 등록</span></div>
+      <div class="card-body">
+        <div class="frow"><span class="flbl">인원</span><select class="fi" id="abs-who"></select></div>
+        <div class="frow"><span class="flbl">시작일</span><input type="date" class="fi" id="abs-from"></div>
+        <div class="frow"><span class="flbl">종료일</span><input type="date" class="fi" id="abs-to"></div>
+        <button class="btn btn-green" onclick="addAbsent()" style="width:100%;margin-top:4px">부재 등록</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">등록된 부재</span></div>
+      <div class="card-body" id="abs-list" style="min-height:60px">
+        <div style="font-size:var(--fs-xs);color:var(--text-muted)">등록된 부재 없음</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P3 자동배정 -->
+<div class="page" id="p3">
+  <div class="grid2" style="align-items:start">
+    <div class="card">
+      <div class="card-head"><span class="card-title">자동 배정 설정</span></div>
+      <div class="card-body">
+        <div class="opt-row"><span class="opt-lbl">배정 범위</span>
+          <select class="fi" id="a-range" onchange="onRange()" style="max-width:150px">
+            <option value="month">월간 배정</option>
+            <option value="week">주간 배정</option>
+          </select>
+        </div>
+        <div id="month-opts">
+          <div class="opt-row"><span class="opt-lbl">대상 월</span><select class="fi" id="a-month" style="max-width:150px"></select></div>
+        </div>
+        <div id="week-opts" style="display:none">
+          <div class="opt-row"><span class="opt-lbl">시작일</span><input type="date" class="fi" id="w-start" style="max-width:170px"></div>
+          <div class="opt-row"><span class="opt-lbl">종료일</span><input type="date" class="fi" id="w-end" style="max-width:170px"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="opt-row"><span class="opt-lbl">배정 업무</span>
+          <label class="chk-lbl"><input type="checkbox" id="do-ship" checked>선박검사</label>
+          <label class="chk-lbl"><input type="checkbox" id="do-plant" checked>재식검사</label>
+          <label class="chk-lbl"><input type="checkbox" id="do-trap" checked>트랩조사</label>
+        </div>
+        <div class="opt-row"><span class="opt-lbl">옵션</span>
+          <label class="chk-lbl"><input type="checkbox" id="do-equal" checked>정직원 균등 배분</label>
+          <label class="chk-lbl"><input type="checkbox" id="do-wknd" checked>주말 선박검사</label>
+          <label class="chk-lbl"><input type="checkbox" id="do-chief">소장 포함(부족시)</label>
+        </div>
+        <div class="divider"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-blue" onclick="runAuto()">자동 배정 실행</button>
+          <button class="btn btn-red btn-sm" onclick="clearPeriod()">기간 초기화</button>
+        </div>
+        <div id="prog-wrap" style="display:none;margin-top:10px">
+          <div class="pbar-wrap"><div class="pbar-fill" id="pfill" style="width:0%"></div></div>
+          <div class="log-box" id="a-log"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">배정 규칙</span></div>
+      <div class="card-body">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="padding:9px;background:#f8fafc;border-radius:7px;border:1px solid var(--card-border)">
+            <div style="font-size:var(--fs-sm);font-weight:600;margin-bottom:4px;color:#1e3a8a">선박검사</div>
+            <div style="font-size:var(--fs-xs);color:var(--text-sub);line-height:1.8">• 운전가능자 필수 · 내항 3h / 외항 5h<br>• 서명가능 기간제 2인 또는 정직원 1인<br>• 고위험기간(6-9월) 2척시 3인 팀</div>
+          </div>
+          <div style="padding:9px;background:#f8fafc;border-radius:7px;border:1px solid var(--card-border)">
+            <div style="font-size:var(--fs-sm);font-weight:600;margin-bottom:4px;color:#14532d">재식검사</div>
+            <div style="font-size:var(--fs-xs);color:var(--text-sub);line-height:1.8">• 서명자격자 + 운전가능자 필수<br>• 1인 단독 출장 · 창고당 20분</div>
+          </div>
+          <div style="padding:9px;background:#f8fafc;border-radius:7px;border:1px solid var(--card-border)">
+            <div style="font-size:var(--fs-sm);font-weight:600;margin-bottom:4px;color:#713f12">트랩조사</div>
+            <div style="font-size:var(--fs-xs);color:var(--text-sub);line-height:1.8">• 운전가능자 필수 · 2~3인 · 주 1회<br>• 인천항/문학산 3h / 영흥화력 5h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P4 달력·수동배정 -->
+<div class="page" id="p4">
+  <div class="cal-layout">
+    <!-- 달력 (좁게) -->
+    <div class="card">
+      <div class="card-head">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn btn-sm" onclick="cprev()">◀</button>
+          <span style="font-size:var(--fs-lg);font-weight:600" id="cal-title"></span>
+          <button class="btn btn-sm" onclick="cnext()">▶</button>
+        </div>
+      </div>
+      <div class="card-body" style="padding:10px">
+        <div class="sum-cards" id="sum-bar"></div>
+        <div class="cal-grid" style="margin-bottom:3px">
+          <div class="cal-hd sun">일</div><div class="cal-hd">월</div><div class="cal-hd">화</div>
+          <div class="cal-hd">수</div><div class="cal-hd">목</div><div class="cal-hd">금</div><div class="cal-hd sat">토</div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+    </div>
+    <!-- 우측 패널 (넓게) -->
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title" id="form-title">배정 입력</span>
+          <div style="display:flex;gap:4px">
+            <button class="btn btn-green btn-xs" onclick="doAdd()">추가</button>
+            <button class="btn btn-xs" onclick="doAutoDay()">자동</button>
+            <button class="btn btn-xs" onclick="clearForm()">초기화</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="frow"><span class="flbl">날짜</span><input type="date" class="fi" id="f-date" oninput="onFDate()"></div>
+          <div class="frow"><span class="flbl">업무</span>
+            <select class="fi" id="f-task" onchange="onFTask()">
+              <option value="">선택</option>
+              <option value="ship">선박검사</option>
+              <option value="plant">재식검사</option>
+              <option value="trap">트랩조사</option>
+            </select>
+          </div>
+          <div id="f-ship" style="display:none">
+            <div class="frow"><span class="flbl">항구</span>
+              <select class="fi" id="f-port" onchange="runVal()">
+                <optgroup label="내항">
+                  <option value="inner_in_인천항 1~7부두">인천항 1~7부두(관내)</option>
+                  <option value="inner_in_북항사설부두">북항사설부두(관내)</option>
+                  <option value="inner_in_인천항크루즈터미널">인천항크루즈터미널(관내)</option>
+                  <option value="inner_out_영흥화력">영흥화력(관외)</option>
+                </optgroup>
+                <optgroup label="외항">
+                  <option value="outer_in_SK인천석유화학">SK인천석유화학(관내)</option>
+                  <option value="outer_out_E1">E1(관외)</option>
+                  <option value="outer_out_W1~W11">W1~W11(관외)</option>
+                  <option value="outer_out_E1돌핀LPG">E1돌핀LPG(관외)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="frow"><span class="flbl">척수</span>
+              <select class="fi" id="f-ships" onchange="runVal()"><option value="1">1척</option><option value="2">2척(고위험)</option></select>
+            </div>
+            <div class="frow"><span class="flbl">시작시간</span><input type="time" class="fi" id="f-time" value="09:00" oninput="runVal()"></div>
+          </div>
+          <div id="f-trap" style="display:none">
+            <div class="frow"><span class="flbl">장소</span>
+              <select class="fi" id="f-tloc" onchange="runVal()">
+                <option value="inner_in_인천항">인천항(관내)</option>
+                <option value="inner_in_문학산내륙">문학산 내륙(관내)</option>
+                <option value="inner_out_영흥화력">영흥화력(관외)</option>
+              </select>
+            </div>
+            <div class="frow"><span class="flbl">시작시간</span><input type="time" class="fi" id="f-trap-time" value="09:00" oninput="runVal()"></div>
+          </div>
+          <div id="f-plant" style="display:none">
+            <div class="frow"><span class="flbl">창고수</span>
+              <select class="fi" id="f-pcnt" onchange="runVal()"><option value="1">1개소</option><option value="2">2개소</option></select>
+            </div>
+            <div class="frow"><span class="flbl">시작시간</span><input type="time" class="fi" id="f-plant-time" value="09:00" oninput="runVal()"></div>
+          </div>
+          <div>
+            <div style="font-size:var(--fs-xs);font-weight:500;color:var(--text-sub);margin-bottom:4px">배정 인원</div>
+            <div class="sc-wrap" id="f-checks"></div>
+          </div>
+          <label class="chk-lbl" style="margin-top:5px"><input type="checkbox" id="f-exc" onchange="runVal()"> 예외 적용</label>
+          <div id="f-exc-r" style="display:none;margin-top:4px"><input type="text" class="fi" id="f-exc-txt" placeholder="예외 사유 입력"></div>
+          <div id="f-val"></div>
+          <div id="f-fee"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">배정 목록</span></div>
+        <div style="max-height:340px;overflow-y:auto;padding:8px 10px" id="a-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- P5 출장비 -->
+<div class="page" id="p5">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">출장비 현황</span>
+      <select class="fi" id="fee-month" onchange="renderFee()" style="width:130px;font-size:var(--fs-xs)"></select>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="ftbl"><thead><tr><th>이름</th><th>건수</th><th>출장비</th><th>비율</th></tr></thead>
+      <tbody id="ftbody"></tbody></table>
+      <div style="padding:9px 14px;border-top:1.5px solid var(--card-border);font-size:var(--fs-md);font-weight:600;color:var(--green);text-align:right" id="ftotal"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const HOL={'2025-01-01':'신정','2025-01-28':'설연휴','2025-01-29':'설날','2025-01-30':'설연휴','2025-03-01':'삼일절','2025-05-05':'어린이날','2025-05-06':'대체공휴일','2025-06-06':'현충일','2025-08-15':'광복절','2025-10-03':'개천절','2025-10-06':'추석연휴','2025-10-07':'추석','2025-10-08':'추석연휴','2025-10-09':'한글날','2025-12-25':'성탄절','2026-01-01':'신정','2026-02-17':'설연휴','2026-02-18':'설날','2026-02-19':'설연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날','2026-05-25':'부처님오신날','2026-06-06':'현충일','2026-08-17':'광복절','2026-09-24':'추석연휴','2026-09-25':'추석','2026-09-26':'추석연휴','2026-10-03':'개천절','2026-10-09':'한글날','2026-12-25':'성탄절'};
+let STAFF=[
+  {id:'so',name:'사무소장',type:'정직원',canDrive:true,canSign:true,isChief:true,shortWork:false,endTime:'18:00'},
+  {id:'bu',name:'부다운',type:'정직원',canDrive:true,canSign:true,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'jo',name:'조우성',type:'정직원',canDrive:true,canSign:true,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'kim_hj',name:'김효진',type:'정직원',canDrive:true,canSign:true,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'kim_jj',name:'김정중',type:'기간제',canDrive:false,canSign:true,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'moon',name:'문덕기',type:'기간제',canDrive:true,canSign:true,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'lim',name:'임정수',type:'기간제',canDrive:false,canSign:false,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'lee',name:'이기철',type:'기간제',canDrive:false,canSign:false,isChief:false,shortWork:false,endTime:'18:00'},
+  {id:'seo',name:'서지민',type:'청년인턴',canDrive:false,canSign:false,isChief:false,shortWork:false,endTime:'18:00'},
+];
+let nextId=100,absences=[],assigns=[],calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=null;
+const g=id=>document.getElementById(id);
+const dstr=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const isHol=s=>!!HOL[s];
+const dow=s=>new Date(s).getDay();
+const isWknd=s=>{const d=dow(s);return d===0||d===6;};
+const isAbsent=(sid,ds)=>absences.some(r=>r.sid===sid&&r.from<=ds&&r.to>=ds);
+const gs=id=>STAFF.find(s=>s.id===id);
+
+function gp(n){
+  for(let i=1;i<=5;i++){g('p'+i)?.classList.toggle('active',i===n);g('sn'+i)?.classList.toggle('active',i===n);}
+  if(n===4){renderCal();renderAList();}
+  if(n===5)renderFee();
+}
+function renderStaff(){
+  g('stbody').innerHTML=STAFF.map(s=>`<tr>
+    <td style="padding-left:14px"><input type="text" value="${s.name}" onchange="upS('${s.id}','name',this.value)" style="min-width:68px"></td>
+    <td><select onchange="upS('${s.id}','type',this.value)">
+      <option ${s.type==='정직원'?'selected':''}>정직원</option>
+      <option ${s.type==='기간제'?'selected':''}>기간제</option>
+      <option ${s.type==='청년인턴'?'selected':''}>청년인턴</option>
+    </select></td>
+    <td><input type="checkbox" ${s.canDrive?'checked':''} onchange="upS('${s.id}','canDrive',this.checked)"></td>
+    <td><input type="checkbox" ${s.canSign?'checked':''} onchange="upS('${s.id}','canSign',this.checked)"></td>
+    <td><input type="checkbox" ${s.isChief?'checked':''} onchange="upS('${s.id}','isChief',this.checked)"></td>
+    <td><input type="checkbox" ${s.shortWork?'checked':''} onchange="upS('${s.id}','shortWork',this.checked)"></td>
+    <td><input type="time" value="${s.endTime||'18:00'}" ${!s.shortWork?'disabled':''} onchange="upS('${s.id}','endTime',this.value)"></td>
+    <td><button class="btn btn-red btn-xs" onclick="delS('${s.id}')">삭제</button></td>
+  </tr>`).join('');
+  const sel=g('abs-who');if(!sel)return;
+  const pv=sel.value;sel.innerHTML=STAFF.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');if(pv)sel.value=pv;
+}
+function upS(id,k,v){const s=STAFF.find(x=>x.id===id);if(s){s[k]=v;if(k==='shortWork')renderStaff();}}
+function addStaff(){STAFF.push({id:'s'+nextId++,name:'신규',type:'기간제',canDrive:false,canSign:false,isChief:false,shortWork:false,endTime:'18:00'});renderStaff();}
+function delS(id){if(STAFF.length<=1){alert('최소 1명 필요');return;}STAFF=STAFF.filter(s=>s.id!==id);renderStaff();}
+function addAbsent(){
+  const sid=g('abs-who').value,from=g('abs-from').value,to=g('abs-to').value;
+  if(!from||!to){alert('날짜 입력 필요');return;}if(from>to){alert('시작일이 종료일보다 늦습니다');return;}
+  absences.push({id:Date.now(),sid,from,to});renderAbsList();
+}
+function delAbs(id){absences=absences.filter(r=>r.id!==id);renderAbsList();}
+function renderAbsList(){
+  const el=g('abs-list');if(!el)return;
+  if(!absences.length){el.innerHTML='<div style="font-size:var(--fs-xs);color:var(--text-muted)">등록된 부재 없음</div>';return;}
+  el.innerHTML=absences.map(r=>`<div class="abs-item">
+    <div><span class="abs-name">${gs(r.sid)?.name||r.sid}</span><br><span class="abs-date">${r.from} ~ ${r.to}</span></div>
+    <button class="btn btn-red btn-xs" onclick="delAbs(${r.id})">삭제</button>
+  </div>`).join('');
+}
+function calcFee(task,port,cnt){
+  if(task==='plant')return 10000*(cnt||1);
+  if(task==='trap')return(port||'').includes('영흥화력')?37500:10000;
+  if(task==='ship'){const p=(port||'').split('_');return(p[1]==='out'?37500:10000)*(cnt||1);}return 0;
+}
+function initSelectors(){
+  const now=new Date();
+  [g('a-month'),g('fee-month')].forEach(sel=>{
+    if(!sel)return;sel.innerHTML='';
+    for(let i=0;i<8;i++){
+      const y=now.getFullYear()+(now.getMonth()+i>11?1:0),m=(now.getMonth()+i)%12;
+      const o=document.createElement('option');o.value=`${y}-${m}`;o.textContent=`${y}년 ${m+1}월`;sel.appendChild(o);
+    }
+  });
+}
+function renderFee(){
+  const v=g('fee-month')?.value;if(!v)return;
+  const[ty,tm]=v.split('-').map(Number);
+  const ma=assigns.filter(a=>{const[ay,am]=a.date.split('-').map(Number);return ay===ty&&am-1===tm;});
+  const byS={};STAFF.forEach(s=>byS[s.id]={name:s.name,total:0,cnt:0});
+  ma.forEach(a=>{const u=a.unitFee||Math.round(a.fee/Math.max(a.staff.length,1));a.staff.forEach(id=>{if(byS[id]){byS[id].total+=u;byS[id].cnt++;}});});
+  const rows=Object.values(byS).filter(v=>v.cnt>0).sort((a,b)=>b.total-a.total);
+  const mx=Math.max(...rows.map(r=>r.total),1),grand=rows.reduce((s,r)=>s+r.total,0);
+  g('ftbody').innerHTML=rows.map(r=>`<tr><td>${r.name}</td><td>${r.cnt}</td>
+    <td style="font-weight:600">${r.total.toLocaleString()}원</td>
+    <td><div class="bar-wrap"><div class="mini-bar" style="width:${Math.round(r.total/mx*80)}px"></div><span style="font-size:var(--fs-xs);color:var(--text-sub);margin-left:4px">${grand>0?Math.round(r.total/grand*100):0}%</span></div></td>
+  </tr>`).join('');
+  g('ftotal').textContent=`합계: ${grand.toLocaleString()}원`;
+}
+function timeToMin(t){if(!t)return 0;const[h,m]=t.split(':').map(Number);return h*60+m;}
+function taskDuration(task,port){
+  if(task==='ship')return port&&port.startsWith('outer')?300:180;
+  if(task==='trap')return(port||'').includes('영흥화력')?300:180;
+  if(task==='plant')return 20;return 0;
+}
+function checkShortWork(staffIds,task,port,startTime){
+  const dur=taskDuration(task,port),start=timeToMin(startTime||'09:00'),end=start+dur,warns=[];
+  staffIds.forEach(sid=>{
+    const s=gs(sid);
+    if(s?.shortWork){const et=timeToMin(s.endTime||'16:00');if(end>et)warns.push(`${s.name}: 종료예정 ${Math.floor(end/60)}:${String(end%60).padStart(2,'0')} > 퇴근 ${s.endTime}`);}
+  });
+  return warns;
+}
+function validate(task,staffIds,port,cnt,exc,ds,startTime){
+  const errs=[],warns=[],so=staffIds.map(id=>gs(id)).filter(Boolean);
+  if(ds){const ab=staffIds.filter(id=>isAbsent(id,ds));if(ab.length&&!exc)errs.push(`부재 인원: ${ab.map(id=>gs(id)?.name).join(', ')}`);}
+  const drivers=so.filter(s=>s.canDrive),chief=so.find(s=>s.isChief);
+  if(task==='ship'){
+    if(!exc&&!drivers.length)errs.push('운전가능자 필요');if(so.length<2)errs.push('최소 2인 필요');
+    const sc=so.filter(s=>s.type==='기간제'&&s.canSign),hr=so.some(s=>s.type==='정직원');
+    if(!exc&&sc.length<2&&!hr)errs.push('서명가능 기간제 2인 또는 정직원 1인 필요');
+    if(cnt===2&&so.length<3)errs.push('2척: 3인 필요');if(chief&&!exc)warns.push('소장 배정됨');
+  }
+  if(task==='plant'){
+    if(!exc&&!drivers.length)errs.push('운전가능자 필요');
+    const ns=so.filter(s=>!s.canSign);if(!exc&&ns.length)errs.push(`서명불가 포함: ${ns.map(s=>s.name).join(', ')}`);
+    if(chief&&!exc)warns.push('소장 배정됨');
+  }
+  if(task==='trap'){
+    if(so.length<2)errs.push('최소 2인 필요');if(so.length>3)errs.push('최대 3인');
+    if(!exc&&!drivers.length)errs.push('운전가능자 필요');if(chief&&!exc)warns.push('소장 배정됨');
+  }
+  checkShortWork(staffIds,task,port,startTime).forEach(w=>warns.push('단축근로: '+w));
+  return{errs,warns,valid:errs.length===0};
+}
+function onRange(){const r=g('a-range').value;g('month-opts').style.display=r==='month'?'block':'none';g('week-opts').style.display=r==='week'?'block':'none';}
+function clearPeriod(){
+  const range=g('a-range').value;let s,e;
+  if(range==='month'){const[ty,tm]=g('a-month').value.split('-').map(Number);s=`${ty}-${String(tm+1).padStart(2,'0')}-01`;const ld=new Date(ty,tm+1,0);e=`${ty}-${String(tm+1).padStart(2,'0')}-${String(ld.getDate()).padStart(2,'0')}`;}
+  else{s=g('w-start').value;e=g('w-end').value;}
+  assigns=assigns.filter(a=>a.date<s||a.date>e);renderAList();renderCal();renderFee();alert('초기화 완료');
+}
+function buildShipTeam(av,fc,eq){
+  const sc=av.filter(s=>s.type==='기간제'&&s.canSign),regs=av.filter(s=>s.type==='정직원'&&!s.isChief);
+  const srt=arr=>eq?[...arr].sort((a,b)=>(fc[a.id]||0)-(fc[b.id]||0)):arr;
+  let team=[];
+  if(sc.length>=2){team=srt(sc).slice(0,2);const d=av.find(s=>s.canDrive&&!team.find(x=>x.id===s.id)&&!s.isChief);if(d)team.push(d);}
+  else if(regs.length>0){
+    team=[srt(regs)[0]];const extra=av.filter(s=>!team.find(x=>x.id===s.id)&&s.canSign&&!s.isChief).slice(0,1);team=[...team,...extra];
+    const d=av.find(s=>s.canDrive&&!team.find(x=>x.id===s.id)&&!s.isChief);if(d&&!team.find(x=>x.id===d.id))team.push(d);
+  }
+  if(!team.find(s=>s.canDrive)){const d=av.find(s=>s.canDrive&&!s.isChief);if(d)team.unshift(d);}
+  const{valid}=validate('ship',team.map(s=>s.id),'inner_in_인천항 1~7부두',1,false,null,'09:00');
+  return valid?team:null;
+}
+async function runAuto(){
+  const range=g('a-range').value,doShip=g('do-ship').checked,doPlant=g('do-plant').checked,doTrap=g('do-trap').checked;
+  const doEq=g('do-equal').checked,doWknd=g('do-wknd').checked,doChief=g('do-chief').checked;
+  let dates=[];
+  if(range==='month'){const[ty,tm]=g('a-month').value.split('-').map(Number);const days=new Date(ty,tm+1,0).getDate();for(let d=1;d<=days;d++)dates.push(dstr(ty,tm,d));}
+  else{const s=g('w-start').value,e=g('w-end').value;if(!s||!e){alert('주 시작/종료일 입력');return;}let cur=new Date(s);const end=new Date(e);while(cur<=end){dates.push(cur.toISOString().slice(0,10));cur.setDate(cur.getDate()+1);}}
+  g('prog-wrap').style.display='block';
+  const log=g('a-log'),fill=g('pfill');log.innerHTML='';
+  const addLog=m=>{log.innerHTML+=m+'<br>';log.scrollTop=log.scrollHeight;};
+  const fc={};STAFF.forEach(s=>fc[s.id]=assigns.filter(a=>a.staff.includes(s.id)).reduce((sum,a)=>sum+(a.unitFee||Math.round(a.fee/Math.max(a.staff.length,1))),0));
+  const ok=s=>doChief||!s.isChief;let lastTrap=null;
+  for(let i=0;i<dates.length;i++){
+    await new Promise(r=>setTimeout(r,0));fill.style.width=Math.round((i/dates.length)*100)+'%';
+    const ds=dates[i],wknd=isWknd(ds),hol=isHol(ds),av=STAFF.filter(s=>!isAbsent(s.id,ds)&&ok(s));
+    const srt=arr=>doEq?[...arr].sort((a,b)=>(fc[a.id]||0)-(fc[b.id]||0)):arr;
+    if(wknd||hol){
+      if(doShip&&doWknd&&!assigns.find(a=>a.date===ds&&a.task==='ship')){
+        const team=buildShipTeam(av,fc,doEq);
+        if(team&&team.length>=2){const u=calcFee('ship','inner_in_인천항 1~7부두',1);assigns.push({id:Date.now()+Math.random(),task:'ship',date:ds,staff:team.map(s=>s.id),port:'inner_in_인천항 1~7부두',cnt:1,fee:u*team.length,unitFee:u,exc:false,exR:'',startTime:'09:00'});team.forEach(s=>fc[s.id]=(fc[s.id]||0)+u);addLog(`[선박·주말] ${ds} → ${team.map(s=>s.name).join(', ')}`);}
+      }continue;
+    }
+    if(doTrap){const daysSince=lastTrap?Math.round((new Date(ds)-new Date(lastTrap))/86400000):999;
+      if(daysSince>=7&&!assigns.find(a=>a.date===ds&&a.task==='trap')){
+        const drv=srt(av.filter(s=>s.canDrive));
+        if(drv.length>0){const d1=drv[0],oth=srt(av.filter(s=>s.id!==d1.id)).slice(0,1),team=[d1,...oth];
+          if(team.length>=2){const u=calcFee('trap','inner_in_인천항',1);assigns.push({id:Date.now()+Math.random(),task:'trap',date:ds,staff:team.map(s=>s.id),port:'inner_in_인천항',cnt:1,fee:u*team.length,unitFee:u,exc:false,exR:'',startTime:'09:00'});team.forEach(s=>fc[s.id]=(fc[s.id]||0)+u);lastTrap=ds;addLog(`[트랩] ${ds} → ${team.map(s=>s.name).join(', ')}`);}
+        }
+      }
+    }
+    if(doShip&&!assigns.find(a=>a.date===ds&&a.task==='ship')){
+      const team=buildShipTeam(av,fc,doEq);
+      if(team&&team.length>=2){const u=calcFee('ship','inner_in_인천항 1~7부두',1);assigns.push({id:Date.now()+Math.random(),task:'ship',date:ds,staff:team.map(s=>s.id),port:'inner_in_인천항 1~7부두',cnt:1,fee:u*team.length,unitFee:u,exc:false,exR:'',startTime:'09:00'});team.forEach(s=>fc[s.id]=(fc[s.id]||0)+u);addLog(`[선박] ${ds} → ${team.map(s=>s.name).join(', ')}`);}
+    }
+    if(doPlant&&!assigns.find(a=>a.date===ds&&a.task==='plant')){
+      const sg=srt(av.filter(s=>s.canSign&&s.canDrive));
+      if(sg.length>0){const p=sg[0],u=calcFee('plant','',1);assigns.push({id:Date.now()+Math.random(),task:'plant',date:ds,staff:[p.id],port:'',cnt:1,fee:u,unitFee:u,exc:false,exR:'',startTime:'09:00'});fc[p.id]=(fc[p.id]||0)+u;addLog(`[재식] ${ds} → ${p.name}`);}
+    }
+  }
+  fill.style.width='100%';addLog(`완료 — 총 ${assigns.length}건`);
+  if(range==='week'&&doEq){addLog('주간 균등화 조정 중...');rebalanceWeek(dates,fc);addLog('균등화 완료');}
+  renderAList();renderCal();renderFee();
+}
+function rebalanceWeek(dates,fc){
+  const regIds=STAFF.filter(s=>s.type==='정직원'&&!s.isChief).map(s=>s.id);if(!regIds.length)return;
+  const wa=assigns.filter(a=>dates.includes(a.date)&&a.task==='ship');
+  const tot=regIds.reduce((s,id)=>s+(fc[id]||0),0),avg=Math.round(tot/regIds.length);
+  wa.forEach(a=>{const ri=a.staff.filter(id=>regIds.includes(id));if(!ri.length)return;
+    const over=ri.find(id=>(fc[id]||0)>avg*1.3);
+    if(over){const under=regIds.filter(id=>!a.staff.includes(id)&&(fc[id]||0)<avg*0.7&&!isAbsent(id,a.date)&&gs(id)?.canDrive);
+      if(under.length){fc[over]-=(a.unitFee||0);fc[under[0]]=(fc[under[0]]||0)+(a.unitFee||0);a.staff=a.staff.map(id=>id===over?under[0]:id);}
+    }
+  });
+}
+function cprev(){calM--;if(calM<0){calM=11;calY--;}renderCal();}
+function cnext(){calM++;if(calM>11){calM=0;calY++;}renderCal();}
+function renderCal(){
+  g('cal-title').textContent=`${calY}년 ${calM+1}월`;
+  const first=new Date(calY,calM,1).getDay(),days=new Date(calY,calM+1,0).getDate(),today=new Date().toISOString().slice(0,10);
+  let html='';
+  for(let i=0;i<first;i++){const pd=new Date(calY,calM,i-first+1);html+=`<div class="cal-day other"><div class="dn">${pd.getDate()}</div></div>`;}
+  for(let d=1;d<=days;d++){
+    const ds=dstr(calY,calM,d),dw=dow(ds),hol=isHol(ds),wknd=isWknd(ds);
+    let cls='cal-day'+(wknd?' weekend':'')+(hol?' holiday':'')+(ds===today?' today':'')+(ds===selDay?' sel':'');
+    const nc='dn'+(dw===0||hol?' hol-c':dw===6?' sat-c':'');
+    const da=assigns.filter(a=>a.date===ds),ab=STAFF.filter(s=>isAbsent(s.id,ds));
+    /* 이름 전체 표시 — slice 제거 */
+    let ev=da.map(a=>{
+      const cl=a.task==='ship'?'ev-ship':a.task==='plant'?'ev-plant':'ev-trap';
+      const lb=a.task==='ship'?'선박':a.task==='plant'?'재식':'트랩';
+      const names=a.staff.map(id=>gs(id)?.name||'?').join(', ');
+      return `<div class="ev ${cl}" onclick="selDate('${ds}',event)">${lb}: ${names}</div>`;
+    }).join('');
+    if(ab.length)ev+=`<div class="ev ev-abs">부재: ${ab.map(s=>s.name).join(', ')}</div>`;
+    if(hol)ev+=`<div class="hol-nm">${HOL[ds]}</div>`;
+    html+=`<div class="${cls}" onclick="selDate('${ds}',event)"><div class="${nc}">${d}</div>${ev}</div>`;
+  }
+  g('cal-grid').innerHTML=html;
+  const ma=assigns.filter(a=>{const[ay,am]=a.date.split('-').map(Number);return ay===calY&&am-1===calM;});
+  const tf=ma.reduce((s,a)=>s+a.fee,0);
+  g('sum-bar').innerHTML=`
+    <div class="sum-c"><div class="sum-c-n">${ma.filter(a=>a.task==='ship').length}</div><div class="sum-c-l">선박검사</div></div>
+    <div class="sum-c"><div class="sum-c-n">${ma.filter(a=>a.task==='plant').length}</div><div class="sum-c-l">재식검사</div></div>
+    <div class="sum-c"><div class="sum-c-n">${ma.filter(a=>a.task==='trap').length}</div><div class="sum-c-l">트랩조사</div></div>
+    <div class="sum-c"><div class="sum-c-n" style="font-size:var(--fs-lg)">${tf.toLocaleString()}</div><div class="sum-c-l">출장비(원)</div></div>`;
+}
+function selDate(ds,e){
+  e.stopPropagation();selDay=ds;g('f-date').value=ds;g('form-title').textContent=`배정 — ${ds}`;
+  renderFChecks();renderCal();
+}
+function onFDate(){renderFChecks();const d=g('f-date').value;g('form-title').textContent=d?`배정 — ${d}`:'배정 입력';}
+function onFTask(){
+  const t=g('f-task').value;
+  g('f-ship').style.display=t==='ship'?'block':'none';g('f-trap').style.display=t==='trap'?'block':'none';g('f-plant').style.display=t==='plant'?'block':'none';
+  renderFChecks();g('f-val').innerHTML='';g('f-fee').innerHTML='';
+}
+function getStartTime(){const t=g('f-task').value;if(t==='ship')return g('f-time').value;if(t==='trap')return g('f-trap-time').value;if(t==='plant')return g('f-plant-time').value;return '09:00';}
+function renderFChecks(){
+  const ds=g('f-date').value;
+  g('f-checks').innerHTML=STAFF.map(s=>{
+    const ab=ds&&isAbsent(s.id,ds);
+    const sw=s.shortWork?`<span class="badge bg-amber" style="font-size:9px;padding:1px 4px">단축</span>`:'';
+    return `<label class="sc-item${ab?' abp':''}"><input type="checkbox" value="${s.id}" onchange="this.closest('label').classList.toggle('ck',this.checked);runVal()">${s.name}${sw}${ab?' (부재)':''}</label>`;
+  }).join('');
+}
+function getFChecked(){return[...document.querySelectorAll('#f-checks input:checked')].map(el=>el.value);}
+function runVal(){
+  const task=g('f-task').value,ids=getFChecked(),exc=g('f-exc').checked;
+  g('f-exc-r').style.display=exc?'block':'none';
+  if(!task||!ids.length){g('f-val').innerHTML='';g('f-fee').innerHTML='';return;}
+  const port=task==='ship'?g('f-port').value:task==='trap'?g('f-tloc').value:'';
+  const cnt=task==='ship'?parseInt(g('f-ships').value):task==='plant'?parseInt(g('f-pcnt').value):1;
+  const ds=g('f-date').value,st=getStartTime();
+  const{errs,warns,valid}=validate(task,ids,port,cnt,exc,ds,st);
+  let h='';
+  if(exc&&errs.length)h+=`<div class="vb v-wn">예외 적용:<br>${errs.map(e=>`• ${e}`).join('<br>')}</div>`;
+  else if(!valid)h+=`<div class="vb v-ng">${errs.map(e=>`• ${e}`).join('<br>')}</div>`;
+  else h+=`<div class="vb v-ok">배정 가능</div>`;
+  if(warns.length)h+=`<div class="vb v-wn" style="margin-top:4px">${warns.map(w=>`• ${w}`).join('<br>')}</div>`;
+  g('f-val').innerHTML=h;
+  const u=calcFee(task,port,cnt);
+  g('f-fee').innerHTML=`<div class="fee-text">${(u*ids.length).toLocaleString()}원 (${u.toLocaleString()}원 × ${ids.length}명)</div>`;
+}
+function doAdd(){
+  const task=g('f-task').value,date=g('f-date').value,ids=getFChecked(),exc=g('f-exc').checked,exR=g('f-exc-txt').value;
+  if(!task||!date||!ids.length){alert('업무, 날짜, 인원 선택 필요');return;}
+  const port=task==='ship'?g('f-port').value:task==='trap'?g('f-tloc').value:'';
+  const cnt=task==='ship'?parseInt(g('f-ships').value):task==='plant'?parseInt(g('f-pcnt').value):1;
+  const st=getStartTime();const{valid,errs}=validate(task,ids,port,cnt,exc,date,st);
+  if(!valid&&!exc){alert('조건 미충족:\n'+errs.join('\n'));return;}
+  const u=calcFee(task,port,cnt);assigns.push({id:Date.now(),task,date,staff:ids,port,cnt,fee:u*ids.length,unitFee:u,exc,exR,startTime:st});
+  renderAList();renderCal();renderFee();clearForm();
+}
+function clearForm(){
+  g('f-task').value='';['f-ship','f-trap','f-plant'].forEach(id=>g(id).style.display='none');
+  g('f-checks').innerHTML='';g('f-val').innerHTML='';g('f-fee').innerHTML='';g('f-exc').checked=false;g('f-exc-r').style.display='none';g('f-exc-txt').value='';
+}
+function doAutoDay(){
+  const task=g('f-task').value,date=g('f-date').value;if(!task||!date){alert('업무와 날짜 선택 필요');return;}
+  const av=STAFF.filter(s=>!isAbsent(s.id,date));let sel=[];const fc={};STAFF.forEach(s=>fc[s.id]=0);
+  if(task==='ship'){const t=buildShipTeam(av,fc,false);if(t)sel=t;}
+  else if(task==='trap'){const d=av.find(s=>s.canDrive&&!s.isChief);if(d){const o=av.filter(s=>s.id!==d.id&&!s.isChief).slice(0,1);sel=[d,...o];}}
+  else if(task==='plant'){const p=av.find(s=>s.canSign&&s.canDrive&&!s.isChief);if(p)sel=[p];}
+  if(!sel.length){alert('자동 배정 가능한 인원 부족');return;}
+  document.querySelectorAll('#f-checks input').forEach(cb=>{const ck=sel.some(s=>s.id===cb.value);cb.checked=ck;cb.closest('label').classList.toggle('ck',ck);});
+  runVal();
+}
+function delAssign(id){assigns=assigns.filter(a=>a.id!==id);renderAList();renderCal();renderFee();}
+function toggleEdit(id){
+  const ep=document.getElementById('ep-'+id);if(!ep)return;
+  const willOpen=!ep.classList.contains('open');
+  document.querySelectorAll('.edit-panel').forEach(e=>e.classList.remove('open'));
+  if(willOpen)ep.classList.add('open');
+}
+function saveEdit(id){
+  const a=assigns.find(x=>x.id===id);if(!a)return;
+  const ep=document.getElementById('ep-'+id);if(!ep)return;
+  const checked=[...ep.querySelectorAll('input[type=checkbox]:checked')].map(el=>el.value);
+  if(!checked.length){alert('인원을 1명 이상 선택해주세요');return;}
+  a.staff=checked;const u=a.unitFee||Math.round(a.fee/Math.max(checked.length,1));
+  a.fee=u*checked.length;a.unitFee=u;
+  renderAList();renderCal();renderFee();
+}
+function renderAList(){
+  const el=g('a-list');if(!el)return;
+  const lbl={ship:'선박검사',plant:'재식검사',trap:'트랩조사'},tcls={ship:'bg-ship',plant:'bg-plant',trap:'bg-trap'};
+  const sorted=[...assigns].sort((a,b)=>a.date.localeCompare(b.date));
+  if(!sorted.length){el.innerHTML='<div style="font-size:var(--fs-xs);color:var(--text-muted);padding:6px 0">배정 없음</div>';return;}
+  el.innerHTML=sorted.map(a=>{
+    const swW=checkShortWork(a.staff,a.task,a.port,a.startTime),hasW=swW.length>0;
+    const names=a.staff.map(id=>gs(id)?.name||id).join(', ');
+    const portName=a.port?a.port.split('_').slice(2).join(''):'';
+    return `<div class="ali${hasW?' ali-warn':''}">
+      <div class="ali-main">
+        <div class="ali-tag"><span class="badge ${tcls[a.task]}">${lbl[a.task]}</span></div>
+        <div class="ali-info">
+          <div class="ali-title">${a.date} | ${names}</div>
+          <div class="ali-sub">${a.fee.toLocaleString()}원${portName?' | '+portName:''}${a.startTime?' | '+a.startTime:''}${hasW?' | ⚠단축근로':''}${a.exc?' | 예외':''}</div>
+        </div>
+        <div class="ali-btns">
+          <button class="btn btn-amber btn-xs" onclick="toggleEdit(${a.id})">수정</button>
+          <button class="btn btn-red btn-xs" onclick="delAssign(${a.id})">삭제</button>
+        </div>
+      </div>
+      <div class="edit-panel" id="ep-${a.id}">
+        <div style="font-size:var(--fs-xs);font-weight:500;color:var(--text-sub);margin-bottom:5px">인원 수정</div>
+        <div class="ep-checks">
+          ${STAFF.map(s=>{const ck=a.staff.includes(s.id);return `<label class="ep-sc${ck?' ck':''}"><input type="checkbox" value="${s.id}" ${ck?'checked':''} onchange="this.closest('label').classList.toggle('ck',this.checked)">${s.name}${s.shortWork?'<span class="badge bg-amber" style="font-size:9px;padding:1px 4px;margin-left:3px">단축</span>':''}</label>`;}).join('')}
+        </div>
+        <div style="display:flex;gap:5px;margin-top:7px">
+          <button class="btn btn-green btn-xs" onclick="saveEdit(${a.id})">저장</button>
+          <button class="btn btn-xs" onclick="toggleEdit(${a.id})">취소</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderStaff();renderAbsList();initSelectors();
+const td=new Date();
+const tds=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+g('abs-from').value=tds;g('abs-to').value=tds;
+const we=new Date(td);we.setDate(td.getDate()+6);
+g('w-start').value=tds;g('w-end').value=we.toISOString().slice(0,10);
+</script>
